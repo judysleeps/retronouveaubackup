@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>* THE RETRO REVIVAL *</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <style>
+    :root {
+      /* Two-tone green for the section */
+      --section-bg: #BDB76B; /* Light green */
+      --section-border: #808000; /* Dark green border */
+
+      /* Chocolate and Saddlebrown combo for body and container */
+      --outline-color: #8B4513; /* Dark brown outline */
+    }
+
+    /* Body Styling with Background Image */
+    body {
+      padding: 10px;
+      font-family: 'MS PGothic', sans-serif;
+      color: saddlebrown; /* Default text color */
+      background-color: #D2691E; /* Fallback color */
+      background-image: url('https://i.imgur.com/38TVJEt.jpeg'); /* Background image */
+      background-repeat: repeat; /* Repeats the image */
+      background-position: top left; /* Aligns image to the top-left */
+      background-size: auto; /* Keeps the original size of the image */
+    }
+
+    /* Main Container with Side-by-Side Layout */
+   .container {
+  position: absolute; /* Position relative to the viewport */
+  top: 60px; /* Distance from the top of the screen */
+  left: 50%;
+  transform: translateX(-50%); /* Centers the container horizontally */
+  max-width: 800px; /* Fixed width for the container */
+   min-height: 600px; /* Set a minimum height for the container */
+  background-color: rgb(210, 105, 30); /* Saddlebrown with transparency */
+  border: 6px ridge var(--outline-color); /* Dark brown border */
+  outline: 3px solid saddlebrown; /* Secondary outline */
+  outline-offset: 4px;
+  border-radius: 10px; /* Rounded edges */
+  padding: 10px;
+  display: flex; /* Align child boxes side by side */
+  gap: 10px; /* Space between boxes */
+}
+
+    /* Navigation Box */
+    .nav-box {
+      flex: 1; /* Take up equal width */
+      border: 2px ridge var(--outline-color); /* Dark brown border */
+      border-radius: 5px;
+      padding: 10px;
+      background-color: #8B4513; /* Dark brown for nav background */
+       min-height: 400px; /* Add height to the navigation box */
+    }
+    .nav-box div {
+      text-align: center;
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: #8B4513; /* Header text color */
+    }
+    .nav-box a {
+      display: block; /* Stack links vertically */
+      margin: 5px 0;
+      background-color: #FFE4B5; /* Link background */
+      border-radius: 5px;
+      padding: 5px 10px;
+      text-decoration: none;
+      color: saddlebrown; /* Link text color */
+      text-align: center;
+    }
+    .nav-box a:hover,
+    .nav-box a:focus {
+      background-color: darkkhaki; /* Hover background */
+      color: white; /* Hover text color */
+    }
+
+    /* Scrollable Content Box */
+    .scroll-box {
+      flex: 2; /* Take up double the width of the nav box */
+      max-height: 500px; /* Limit height for scrolling */
+      overflow-y: auto; /* Enable vertical scrolling */
+      overflow-x: hidden; /* Prevent horizontal scrolling */
+      border: 2px ridge var(--section-border); /* Dark green border */
+      border-radius: 5px;
+      background-color: var(--section-bg); /* Light green background */
+      padding: 10px;
+    }
+    .scroll-box h2 {
+      text-align: center;
+      color: saddlebrown;
+    }
+    .scroll-box p {
+      margin-top: 10px;
+      color: saddlebrown; /* Section text color */
+    }
+    
+ 
+    .text-content h2 {
+      font-size: 1.5rem;
+      color: var(--outline-color);
+    }
+
+    .text-content p {
+      line-height: 1.5;
+    }
+    
+      /* Style for the thumbnail */
+    .thumbnail {
+      max-width: 200px;
+      cursor: pointer;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .thumbnail:hover {
+      transform: scale(1.05); /* Slight zoom on hover */
+    }
+
+    /* Fullscreen modal */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8); /* Black background with transparency */
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    /* Show modal when targeted */
+    .modal:target {
+      display: flex;
+    }
+
+    /* Image inside the modal */
+    .modal img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+    }
+
+    /* Close button */
+    .modal a {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      text-decoration: none;
+      color: white;
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .modal a:hover {
+      color: red;
+    }
+     .audio-player {
+      max-width: 200px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+       height: 80px; /* Adjust container height */
+    }
+
+    .audio-player h2 {
+      margin: 0 0 10px;
+      color: #333;
+      font-size: 15px; /* Customize font size */
+    }
+
+    .audio-player audio {
+      width: 100%;
+      margin-top: -1px;
+    }
+  </style>
+</head>
+
+
+
+
+
+
+
+
+
+<body>
+  <div class="container">
+    <!-- Navigation Box -->
+    <div class="nav-box">
+      <div>Navigation</div>
+      <a href="https://cybertomboy.neocities.org">HOME</a>
+      <a href="https://cybertomboy.neocities.org/retro">MAIN</a>
+      <a href="https://cybertomboy.neocities.org/sixties">SIXTIES</a>
+      <a href="">SEVENTIES</a>
+      
+      
+      <br>
+      <br>
+      <center><img src="https://i.imgur.com/vqRnqw7.png"></center>
+    </div>
+
+    <!-- Scrollable Content Box -->
+    <div class="scroll-box">
+      <u><h2>SOUL</h2></u>
+      
+      <br>
+      <br>
+      
+      <center> <a href="#image1">
+    <img src="https://i.imgur.com/iUsRMs0.jpeg" alt="Thumbnail" class="thumbnail">
+  </a>
+
+  <!-- Modal with the expanded image -->
+  <div id="image1" class="modal">
+    <a href="#" aria-label="Close">&times;</a>
+    <img src="https://i.imgur.com/iUsRMs0.jpeg" alt="Expanded Image">
+  </div>
+  </center>
+    <div class="text-content">
+      <h2>54 Ultra</h2>
+      <p>
+       John Anthony, the main man behind 54 Ultra hails from New Jersey, and makes an inspired mix of <u>70s synth sounds with latin rhythms</u>.</p>
+      
+      <br>
+      <p>Members included: John Anthony, AJ, Duncan, Sam, Dave.  </p>
+      <br>
+      
+    
+      <center><u><strong>FAVORITE TRACK</strong></u></center>
+       <div class="audio-player">
+    <h2>Heaven Knows (2024)</h2>
+    <audio controls>
+      <source src="https://files.catbox.moe/b5w7xk.mp3" type="audio/mpeg">
+      <source src="your-audio-file.ogg" type="audio/ogg">
+      Your browser does not support the audio element.
+    </audio>
+  </div>
+      
+       
+    </div>
+    
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+    </div>
+  </div>
+  
+  
+  <br>
+  <br>
+  
+  
+  
+  
+  
+  
+</body>
+</html>
